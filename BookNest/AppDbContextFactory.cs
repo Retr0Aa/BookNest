@@ -9,12 +9,7 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
 {
     public AppDbContext CreateDbContext(string[] args)
     {
-        var configuration = new ConfigurationBuilder()
-            .SetBasePath(AppContext.BaseDirectory)
-            .AddJsonFile("appsettings.json", optional: true)
-            .AddUserSecrets<AppDbContextFactory>(optional: true)
-            .AddEnvironmentVariables()
-            .Build();
+        var configuration = LoadConfiguration();
 
         var connectionString = configuration.GetConnectionString("Default");
         if (string.IsNullOrWhiteSpace(connectionString))
@@ -29,4 +24,12 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
 
         return new AppDbContext(options);
     }
+
+    public IConfiguration LoadConfiguration() =>
+        new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: true)
+            .AddUserSecrets<AppDbContextFactory>(optional: true)
+            .AddEnvironmentVariables()
+            .Build();
 }

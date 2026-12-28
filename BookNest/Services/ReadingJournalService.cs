@@ -18,6 +18,7 @@ internal sealed class ReadingJournalService(AppDbContext dbContext)
         dbContext.ReadingEntries
             .AsNoTracking()
             .Include(entry => entry.Book)
+            .ThenInclude(book => book.Genre)
             .SingleOrDefault(entry => entry.Id == entryId && entry.UserId == userId);
 
     public bool Create(int userId, int bookId, string status, string notes)
